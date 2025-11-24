@@ -10,10 +10,10 @@
 
 ### 1.1 安裝依賴
 ```bash
-pip install langchain langchain-openai langchain-community
+pip install langchain langchain-openai langchain-community langchain-classic
 pip install faiss-cpu rank-bm25
 pip install sentence-transformers  # 本地 Reranker
-pip install python-dateutil dateparser
+pip install python-dateutil requests
 pip install python-dotenv
 ```
 
@@ -95,15 +95,15 @@ print(results)
 
 ### 3.4 匯率查詢工具 `src/tools/exchange_tool.py`
 - 輸入：來源貨幣、目標貨幣、金額
-- 模擬返回匯率換算
+- 使用 tw.rter.info API 獲取即時匯率
 
 ### 3.5 費用計算工具 `src/tools/calculator_tool.py`
 - 輸入：費用明細 JSON
 - 計算總費用 + 合規檢查
 
 ### 3.6 日期解析工具 `src/tools/date_tool.py`
-- 使用 `dateparser` 套件
-- 「下週一」→ 具體日期
+- 使用 `python-dateutil` + 自訂中文日期解析
+- 「下週一」、「三天後」→ 具體日期
 
 ### 完成標準
 - [ ] 每個工具獨立測試通過
@@ -134,7 +134,7 @@ print(results)
 
 ### 4.4 主 Agent `src/agent/agent.py`
 - 串接 Planner → Executor → Synthesizer
-- 整合 ConversationBufferWindowMemory
+- 使用 `trim_messages` 管理對話記憶（LangChain v1 新方式）
 - 處理多輪對話
 
 ### 完成標準

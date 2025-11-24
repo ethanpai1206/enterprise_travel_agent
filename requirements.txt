@@ -1,4 +1,4 @@
-langchain>=0.1.0
+langchain
 langchain-openai
 langchain-community
 faiss-cpu
@@ -8,3 +8,4 @@ python-dateutil
 dateparser
 python-dotenv
 openai
+langchain-classic
