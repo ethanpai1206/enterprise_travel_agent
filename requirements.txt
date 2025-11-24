@@ -1,11 +1,11 @@
 langchain
 langchain-openai
 langchain-community
+langchain-classic
 faiss-cpu
 rank-bm25
 sentence-transformers
 python-dateutil
-dateparser
 python-dotenv
+requests
 openai
-langchain-classic
