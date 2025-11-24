@@ -1,0 +1,10 @@
+langchain>=0.1.0
+langchain-openai
+langchain-community
+faiss-cpu
+rank-bm25
+sentence-transformers
+python-dateutil
+dateparser
+python-dotenv
+openai

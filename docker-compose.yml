@@ -1,0 +1,16 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: dockerfile
+    image: enterprise_travel_agent:v1.0
+    restart: unless-stopped
+    container_name: "enterprise_travel_agent"
+    volumes:
+      # 映射整個專案目錄，讓容器內外同步
+      - .:/home/ubuntu/workspace/enterprise_travel_agent
+      # 映射 data 目錄
+      - ./data:/home/ubuntu/workspace/enterprise_travel_agent/data
+    working_dir: /home/ubuntu/workspace/enterprise_travel_agent
+    stdin_open: true
+    tty: true
